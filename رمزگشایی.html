@@ -1,0 +1,553 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کایروس • رمزگشایی توکن و چت‌آیدی</title>
+  <style>
+    :root {
+      --bg-card: rgba(21, 10, 46, 0.92);
+      --bg-input: rgba(9, 4, 22, 0.96);
+      --border-soft: rgba(168, 85, 247, 0.34);
+      --border-active: rgba(232, 121, 249, 0.85);
+      --text-main: #f8fafc;
+      --text-sub: #c4b5fd;
+      --gold: #facc15;
+      --cyan: #22d3ee;
+      --green: #4ade80;
+      --red: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, "Vazirmatn", "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(147, 51, 234, 0.24), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.14), transparent 40%),
+        linear-gradient(165deg, #070311 0%, #110626 52%, #080414 100%);
+      color: var(--text-main);
+      padding: 20px 14px 36px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header {
+      background: linear-gradient(145deg, rgba(59, 7, 100, 0.72), rgba(18, 7, 42, 0.95));
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: bold;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.75;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+    }
+
+    .group {
+      margin-bottom: 15px;
+    }
+
+    .group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .label-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #f3e8ff;
+    }
+
+    .pill-ok {
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-gold {
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    textarea,
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      border-radius: 13px;
+      color: #ffffff;
+      font-size: 13.5px;
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .ltr {
+      direction: ltr;
+      text-align: left;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    textarea.key-box {
+      min-height: 110px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--gold);
+    }
+
+    textarea:focus,
+    input:focus {
+      border-color: var(--border-active);
+      box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.16);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .side-btn {
+      background: rgba(76, 29, 149, 0.72);
+      border: 1px solid rgba(216, 180, 254, 0.5);
+      color: var(--gold);
+      border-radius: 13px;
+      padding: 0 13px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .side-btn:hover {
+      background: rgba(107, 33, 168, 0.9);
+    }
+
+    .btn-unlock {
+      width: 100%;
+      margin-top: 16px;
+      background: linear-gradient(135deg, #06b6d4 0%, #0284c7 55%, #7e22ce 100%);
+      border: 1px solid #cffafe;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(6, 182, 212, 0.28);
+    }
+
+    .btn-unlock:hover {
+      filter: brightness(1.08);
+    }
+
+    .alert {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.7;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.ok {
+      background: rgba(20, 83, 45, 0.52);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      color: #dcfce7;
+    }
+
+    .alert.err {
+      background: rgba(127, 29, 29, 0.55);
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      color: #fee2e2;
+    }
+
+    .secret-card {
+      display: none;
+    }
+
+    .secret-card.show {
+      display: block;
+    }
+
+    .secret-title-main {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .secret-box {
+      background: rgba(9, 4, 22, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+    }
+
+    .secret-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .secret-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .secret-lbl {
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--text-sub);
+    }
+
+    .copy-btn {
+      background: rgba(250, 204, 21, 0.15);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .secret-val {
+      font-size: 13.5px;
+      font-weight: bold;
+      color: #ffffff;
+      word-break: break-all;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="tag">KAIROS VAULT • رمزگشایی</div>
+      <h1>نمایش توکن بله و چت‌آیدی با رمز عبور</h1>
+      <p>
+        کلید رمزنگاری‌شده به صورت خودکار داخل صفحه قرار دارد. رمز عبور خود را وارد کنید تا توکن و چت‌آیدی نمایش داده شوند.
+      </p>
+    </header>
+
+    <section class="card">
+      <div class="group">
+        <div class="label-bar">
+          <label for="embeddedKeyField">کلید رمزنگاری‌شده (آماده در صفحه)</label>
+          <span class="pill-ok">تنظیم‌شده خودکار</span>
+        </div>
+        <textarea id="embeddedKeyField" class="key-box ltr" readonly></textarea>
+      </div>
+
+      <div class="group">
+        <div class="label-bar">
+          <label for="unlockPasswordInput">رمز عبور را وارد کنید</label>
+          <span class="pill-gold">الزامی برای نمایش</span>
+        </div>
+        <div class="row">
+          <input
+            id="unlockPasswordInput"
+            type="password"
+            class="ltr"
+            placeholder="رمزی که هنگام ساخت کلید زدید را وارد کنید"
+            autocomplete="current-password"
+          />
+          <button type="button" class="side-btn" id="togglePassBtn">نمایش رمز</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-unlock" id="decryptBtn">رمزگشایی و نمایش اطلاعات</button>
+      <div id="statusBox" class="alert"></div>
+    </section>
+
+    <section id="secretCard" class="card secret-card">
+      <div class="secret-title-main">اطلاعات رمزگشایی‌شده شما</div>
+
+      <div class="secret-box">
+        <div class="secret-top">
+          <span class="secret-lbl">توکن ربات بله</span>
+          <button type="button" class="copy-btn" id="copyTokenBtn">کپی توکن</button>
+        </div>
+        <div id="revealedToken" class="secret-val ltr">—</div>
+      </div>
+
+      <div class="secret-box">
+        <div class="secret-top">
+          <span class="secret-lbl">چت‌آیدی مقصد</span>
+          <button type="button" class="copy-btn" id="copyChatBtn">کپی چت‌آیدی</button>
+        </div>
+        <div id="revealedChatId" class="secret-val ltr">—</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const EMBEDDED_ENCRYPTED_KEY = "KAIROS_ENC_V1.v8HEME30AJqlHeQrjbUmwP49yDLrvs4kA7gs6abkjJ2DulHearmQ2hKj7SCe2o86.kJLEeONPgLFlRNw9cawDZ9n-X83g3pCTiRJy4Yk0Nd_I_3kowxVm5sQTN4hNHIaU.9L9tkUcF106UWLXYw384AUUVFEdTr4LtavgW1btA5R-wuJvgjR0Wlcg6FYLFocx-.aLZyjYeQmBUq9H-DlWOokJddjScEtfSwFKoZa78W";
+
+      const keyField = document.getElementById("embeddedKeyField");
+      const passInput = document.getElementById("unlockPasswordInput");
+      const togglePassBtn = document.getElementById("togglePassBtn");
+      const decryptBtn = document.getElementById("decryptBtn");
+      const statusBox = document.getElementById("statusBox");
+      const secretCard = document.getElementById("secretCard");
+      const revealedToken = document.getElementById("revealedToken");
+      const revealedChatId = document.getElementById("revealedChatId");
+      const copyTokenBtn = document.getElementById("copyTokenBtn");
+      const copyChatBtn = document.getElementById("copyChatBtn");
+
+      keyField.value = EMBEDDED_ENCRYPTED_KEY;
+
+      let passVisible = false;
+      let lastToken = "";
+      let lastChatId = "";
+
+      function setStatus(type, msg) {
+        statusBox.className = "alert show " + type;
+        statusBox.textContent = msg;
+      }
+
+      function clearStatus() {
+        statusBox.className = "alert";
+        statusBox.textContent = "";
+      }
+
+      function base64UrlToBytes(b64url) {
+        const clean = b64url.replace(/-/g, "+").replace(/_/g, "/");
+        const padLen = (4 - (clean.length % 4)) % 4;
+        const padded = clean + "=".repeat(padLen);
+        const bin = atob(padded);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          out[i] = bin.charCodeAt(i);
+        }
+        return out;
+      }
+
+      async function deriveKeystream(password, saltBytes, totalLen) {
+        const enc = new TextEncoder();
+        const passBytes = enc.encode(password);
+        const stream = new Uint8Array(totalLen);
+        let blockIndex = 0;
+        let offset = 0;
+
+        while (offset < totalLen) {
+          const idxBuf = new Uint8Array(4);
+          idxBuf[0] = (blockIndex >>> 24) & 0xff;
+          idxBuf[1] = (blockIndex >>> 16) & 0xff;
+          idxBuf[2] = (blockIndex >>> 8) & 0xff;
+          idxBuf[3] = blockIndex & 0xff;
+
+          const combined = new Uint8Array(passBytes.length + saltBytes.length + idxBuf.length);
+          combined.set(passBytes, 0);
+          combined.set(saltBytes, passBytes.length);
+          combined.set(idxBuf, passBytes.length + saltBytes.length);
+
+          const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", combined));
+          const copyLen = Math.min(digest.length, totalLen - offset);
+          stream.set(digest.subarray(0, copyLen), offset);
+          offset += copyLen;
+          blockIndex++;
+        }
+
+        return stream;
+      }
+
+      async function decryptEmbeddedKey(fullKey, password) {
+        const prefix = "KAIROS_ENC_V1.";
+        const trimmed = (fullKey || "").trim();
+        if (!trimmed.startsWith(prefix)) {
+          throw new Error("قالب کلید رمزنگاری معتبر نیست.");
+        }
+
+        const encodedBody = trimmed.slice(prefix.length).replace(/\./g, "");
+        if (!encodedBody) {
+          throw new Error("محتوای کلید خالی است.");
+        }
+
+        const packet = base64UrlToBytes(encodedBody);
+        if (packet.length < 57) {
+          throw new Error("ساختار کلید ناقص است.");
+        }
+
+        const salt = packet.subarray(0, 24);
+        const iv = packet.subarray(24, 40);
+        const macTag = packet.subarray(packet.length - 16);
+        const cipherBytes = packet.subarray(40, packet.length - 16);
+
+        const authInput = new Uint8Array(salt.length + iv.length + cipherBytes.length);
+        authInput.set(salt, 0);
+        authInput.set(iv, salt.length);
+        authInput.set(cipherBytes, salt.length + iv.length);
+
+        const macFull = new Uint8Array(await crypto.subtle.digest("SHA-256", authInput));
+        let macDiff = 0;
+        for (let i = 0; i < 16; i++) {
+          macDiff |= (macFull[i] ^ macTag[i]);
+        }
+        if (macDiff !== 0) {
+          throw new Error("رمز عبور اشتباه است یا کلید تغییر کرده است.");
+        }
+
+        const keyStream = await deriveKeystream(password, salt, cipherBytes.length + iv.length);
+        const plainBytes = new Uint8Array(cipherBytes.length);
+        for (let i = 0; i < cipherBytes.length; i++) {
+          plainBytes[i] = cipherBytes[i] ^ keyStream[i] ^ iv[i % iv.length];
+        }
+
+        const dec = new TextDecoder();
+        const jsonText = dec.decode(plainBytes);
+        const parsed = JSON.parse(jsonText);
+
+        if (!parsed || typeof parsed.bot_token !== "string" || typeof parsed.chat_id !== "string") {
+          throw new Error("داده‌های رمزگشایی‌شده معتبر نیستند.");
+        }
+
+        return {
+          botToken: parsed.bot_token,
+          chatId: parsed.chat_id
+        };
+      }
+
+      togglePassBtn.addEventListener("click", function () {
+        passVisible = !passVisible;
+        passInput.type = passVisible ? "text" : "password";
+        togglePassBtn.textContent = passVisible ? "مخفی کردن" : "نمایش رمز";
+      });
+
+      decryptBtn.addEventListener("click", async function () {
+        clearStatus();
+        secretCard.classList.remove("show");
+        lastToken = "";
+        lastChatId = "";
+
+        const password = passInput.value;
+        if (!password || !password.trim()) {
+          setStatus("err", "لطفاً رمز عبور را وارد کنید.");
+          passInput.focus();
+          return;
+        }
+
+        if (!window.crypto || !window.crypto.subtle) {
+          setStatus("err", "مرورگر شما از WebCrypto پشتیبانی نمی‌کند.");
+          return;
+        }
+
+        try {
+          decryptBtn.disabled = true;
+          decryptBtn.textContent = "در حال رمزگشایی...";
+
+          const result = await decryptEmbeddedKey(keyField.value, password.trim());
+          lastToken = result.botToken;
+          lastChatId = result.chatId;
+
+          revealedToken.textContent = lastToken;
+          revealedChatId.textContent = lastChatId;
+          secretCard.classList.add("show");
+          setStatus("ok", "رمز عبور صحیح بود؛ توکن ربات بله و چت‌آیدی با موفقیت نمایش داده شدند.");
+        } catch (err) {
+          setStatus("err", err && err.message ? err.message : "رمز عبور نادرست است.");
+        } finally {
+          decryptBtn.disabled = false;
+          decryptBtn.textContent = "رمزگشایی و نمایش اطلاعات";
+        }
+      });
+
+      passInput.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          decryptBtn.click();
+        }
+      });
+
+      function copyValue(val, label) {
+        if (!val) return;
+        navigator.clipboard.writeText(val).then(function () {
+          setStatus("ok", label + " در کلیپ‌بورد کپی شد.");
+        }).catch(function () {
+          setStatus("ok", label + " آماده کپی است.");
+        });
+      }
+
+      copyTokenBtn.addEventListener("click", function () {
+        copyValue(lastToken, "توکن ربات بله");
+      });
+
+      copyChatBtn.addEventListener("click", function () {
+        copyValue(lastChatId, "چت‌آیدی مقصد");
+      });
+    })();
+  </script>
+</body>
+</html>
+
+```
